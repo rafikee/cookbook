@@ -135,4 +135,5 @@ to redeploy on the baradapi Pi. **A push to main is a production deploy.**
 - GitHub: `rafikee/cookbook` (public)
 - Tunnel: `cookbook.barada.dev` -> `host.docker.internal:8104` in `/etc/cloudflared/config.yml` on the Pi
 - **The Pi never builds.** Don't deploy by hand there; push to main and let Actions build.
+- Uptime Kuma monitor 25 `cookbook` (HTTP GET `/`, every 60s, 2 retries, ntfy, resend every 3h), on the Mac mini.
 - Verify a deploy from this folder: `~/.claude/skills/newapp/scripts/verify-app.sh cookbook 3l29morahqfpxb7stt79ph37 8104`
