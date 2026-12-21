@@ -349,11 +349,19 @@ function renderRecipe(r){
   const cook = $('#cook');
   if (cook) cook.addEventListener('click', () => openCook(r, st, save));
 
-  /* hide the cook button while scrolling down, show it scrolling up */
+  /* hide the cook button while scrolling down, show it scrolling up, and keep it
+     hidden while the Ingredients/Steps toggle sits low enough on screen to be covered */
   const cta = $('.cook-cta');
   if (cta) {
-    let last = scrollY;
-    const f = () => { const y = scrollY; if (Math.abs(y - last) > 6) { cta.classList.toggle('hide', y > last && y > 200); last = y; } };
+    let last = scrollY, down = false;
+    const f = () => {
+      const y = scrollY;
+      if (Math.abs(y - last) > 6) { down = y > last && y > 200; last = y; }
+      const s = $('.seg') || $('.cols');
+      const low = s && s.getBoundingClientRect().top > innerHeight - 170;
+      cta.classList.toggle('hide', down || !!low);
+    };
+    f();
     addEventListener('scroll', f, {passive:true});
     cleanup.push(() => removeEventListener('scroll', f));
   }
