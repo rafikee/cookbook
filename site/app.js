@@ -21,7 +21,6 @@ const SECTIONS = [
   {id:'drinks', name:'Drinks', emoji:'☕'},
   {id:'video', name:'Video recipes', emoji:'▶️', note:'Dishes we’ve made from a video. The video is the recipe.'},
 ];
-const HOUSE = 'Bayaan likes turnip only in small amounts.';
 const RECIPES = (window.R || []).filter(r => r && r.id);
 const BY_ID = new Map(RECIPES.map(r => [r.id, r]));
 const BACKLOG = window.BACKLOG || [];
@@ -193,7 +192,6 @@ function results(sec){
   if (!sec) {
     const recent = store.get('cb:recent', []).map(id => BY_ID.get(id)).filter(Boolean).slice(0, 8);
     if (recent.length) out += `<section class="sec"><div class="sec-h"><h2>Jump back in</h2></div><div class="rail">${recent.map(tile).join('')}</div></section>`;
-    out += `<div class="house"><span>🍽️</span><div><b>At our table.</b> ${esc(HOUSE)}</div></div>`;
   }
   for (const s of SECTIONS) {
     const rs = pool.filter(r => r.section === s.id);

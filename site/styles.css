@@ -102,8 +102,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .empty .big-ico{font-size:44px;line-height:1;margin-bottom:12px}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
 .foot{margin:34px 0 0;color:var(--faint);font-size:13px;text-align:center}
-.house{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--dill-soft);color:var(--ink);font-size:15px;display:flex;gap:10px;align-items:flex-start}
-.house span{font-size:18px;line-height:1.2}
 
 /* ---------- recipe ---------- */
 .hero{position:relative;margin:0 auto;max-width:900px}

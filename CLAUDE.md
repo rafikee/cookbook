@@ -76,7 +76,10 @@ instructions, real quantities, timers on anything that's actually timed.
 
 ## Household notes (for recipe content)
 
-- Bayaan likes turnip only in small amounts. That is the only house note on the site.
+- Bayaan likes turnip only in small amounts. Mention it inside a recipe's ingredient line
+  where turnip appears (as the soup does), **never as a banner or note on the home page**.
+  Rafik had an "At our table" turnip banner removed on 2026-12-20: personal notes don't
+  belong in the cookbook's chrome.
 - **Bayaan does like mushrooms.** An old note said otherwise and was wrong; never add a
   mushroom warning back.
 - Rafik finishes soups with black pepper and Dan-O's seasoning. He stopped using parsley in
