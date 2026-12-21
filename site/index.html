@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cookbook</title>
 <meta name="description" content="Rafik and Bayaan's family cookbook.">
-<meta name="theme-color" content="#fbf7ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11140f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,8 +14,6 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -30,208 +28,6 @@
 <div class="timers" id="timers" role="status" aria-live="polite"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="soup" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="300" cy="318" rx="260" ry="34" fill="#000" opacity=".12"/>
-      <rect x="400" y="236" width="190" height="96" rx="16" fill="#c98a4b"/>
-      <rect x="400" y="236" width="190" height="10" rx="5" fill="#e0a66a"/>
-      <path d="M90 170 Q96 300 300 304 Q504 300 510 170 Z" fill="#244a2c"/>
-      <path d="M90 170 Q100 262 230 292 Q120 250 112 170 Z" fill="#2f5f38"/>
-      <ellipse cx="300" cy="170" rx="210" ry="56" fill="#1b3a22"/>
-      <ellipse cx="300" cy="172" rx="192" ry="46" fill="#e9a11a"/>
-      <ellipse cx="270" cy="162" rx="120" ry="22" fill="#f7c544" opacity=".7"/>
-      <g class="noodles" fill="none" stroke="#fbe2a0" stroke-width="5" stroke-linecap="round"></g>
-      <g class="bits"></g>
-      <path d="M458 252 A44 44 0 0 1 546 252 Z" fill="#ffe14d"/>
-      <path d="M464 252 A38 38 0 0 1 540 252 Z" fill="#fff3a6"/>
-      <g stroke="#f2cf3a" stroke-width="3"><line x1="502" y1="252" x2="476" y2="226"/><line x1="502" y1="252" x2="502" y2="216"/><line x1="502" y1="252" x2="528" y2="226"/></g>
-      <rect x="40" y="250" width="200" height="14" rx="7" fill="#b9cf6a" transform="rotate(-8 140 257)"/>
-      <rect x="40" y="250" width="70" height="14" rx="7" fill="#e8eebc" transform="rotate(-8 140 257)"/>
-      <g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
-        <path d="M230 110 q-14 -20 0 -40 q14 -20 0 -40"/>
-        <path d="M300 104 q-14 -20 0 -40 q14 -20 0 -40"/>
-        <path d="M370 110 q-14 -20 0 -40 q14 -20 0 -40"/>
-      </g>
-    </symbol>
-    <symbol id="stroganoff" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="290" cy="320" rx="250" ry="30" fill="#000" opacity=".12"/>
-      <rect x="470" y="176" width="130" height="26" rx="13" fill="#1b241c" transform="rotate(-6 470 189)"/>
-      <ellipse cx="280" cy="196" rx="214" ry="104" fill="#1b241c"/>
-      <ellipse cx="280" cy="188" rx="196" ry="90" fill="#2e3a30"/>
-      <ellipse cx="280" cy="190" rx="180" ry="78" fill="#efd9a8"/>
-      <g fill="none" stroke="#f7e6bd" stroke-width="7" stroke-linecap="round">
-        <path d="M140 180 q20 -16 40 0 t40 0 t40 0"/><path d="M250 150 q20 -16 40 0 t40 0 t40 0"/>
-        <path d="M200 220 q20 -16 40 0 t40 0 t40 0"/><path d="M310 200 q20 -16 40 0 t40 0"/>
-        <path d="M160 140 q16 -12 32 0 t32 0"/><path d="M330 240 q16 -12 32 0 t32 0"/>
-      </g>
-      <g fill="#7a3b22">
-        <rect x="170" y="160" width="58" height="16" rx="8" transform="rotate(-14 199 168)"/>
-        <rect x="290" y="170" width="62" height="16" rx="8" transform="rotate(10 321 178)"/>
-        <rect x="230" y="212" width="56" height="15" rx="7" transform="rotate(-6 258 219)"/>
-        <rect x="360" y="140" width="54" height="15" rx="7" transform="rotate(18 387 147)"/>
-        <rect x="380" y="214" width="50" height="14" rx="7" transform="rotate(-20 405 221)"/>
-        <rect x="140" y="200" width="48" height="14" rx="7" transform="rotate(8 164 207)"/>
-      </g>
-      <g fill="#a9825c">
-        <path d="M250 180 a16 14 0 0 1 32 0 h-10 v10 h-12 v-10 z"/>
-        <path d="M330 222 a16 14 0 0 1 32 0 h-10 v10 h-12 v-10 z"/>
-        <path d="M200 140 a14 12 0 0 1 28 0 h-9 v9 h-10 v-9 z"/>
-        <path d="M410 182 a14 12 0 0 1 28 0 h-9 v9 h-10 v-9 z"/>
-        <path d="M290 132 a14 12 0 0 1 28 0 h-9 v9 h-10 v-9 z"/>
-      </g>
-      <g stroke="#3f7a36" stroke-width="4" stroke-linecap="round">
-        <line x1="180" y1="190" x2="190" y2="186"/><line x1="240" y1="166" x2="250" y2="170"/><line x1="300" y1="210" x2="310" y2="206"/>
-        <line x1="350" y1="170" x2="360" y2="174"/><line x1="270" y1="240" x2="280" y2="236"/><line x1="400" y1="200" x2="410" y2="204"/>
-      </g>
-      <g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
-        <path d="M220 100 q-14 -20 0 -40 q14 -20 0 -40"/>
-        <path d="M290 94 q-14 -20 0 -40 q14 -20 0 -40"/>
-        <path d="M360 100 q-14 -20 0 -40 q14 -20 0 -40"/>
-      </g>
-    </symbol>
-    <symbol id="breakfast" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="280" cy="316" rx="240" ry="30" fill="#000" opacity=".12"/>
-      <rect x="440" y="170" width="160" height="26" rx="13" fill="#1b241c" transform="rotate(-8 440 183)"/>
-      <ellipse cx="270" cy="190" rx="200" ry="110" fill="#1b241c"/>
-      <ellipse cx="270" cy="182" rx="182" ry="96" fill="#2e3a30"/>
-      <path d="M150 170 q10 -60 80 -50 q60 -20 80 30 q40 40 -10 70 q-60 30 -110 0 q-60 -10 -40 -50z" fill="#fffaf0"/>
-      <circle cx="225" cy="172" r="30" fill="#f7a400"/><circle cx="216" cy="164" r="9" fill="#ffd36b"/>
-      <path d="M290 200 q20 -50 80 -40 q60 0 50 50 q-10 40 -70 36 q-70 0 -60 -46z" fill="#fffaf0"/>
-      <circle cx="355" cy="200" r="28" fill="#f7a400"/><circle cx="347" cy="192" r="8" fill="#ffd36b"/>
-      <g fill="#3f7a36"><circle cx="180" cy="230" r="5"/><circle cx="300" cy="150" r="5"/><circle cx="410" cy="170" r="5"/><circle cx="260" cy="240" r="5"/></g>
-      <g fill="#e2571e"><circle cx="320" cy="252" r="4"/><circle cx="200" cy="130" r="4"/><circle cx="420" cy="230" r="4"/></g>
-      <g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M240 90 q-14 -20 0 -40 q14 -20 0 -40"/><path d="M320 84 q-14 -20 0 -40 q14 -20 0 -40"/></g>
-    </symbol>
-    <symbol id="dinner" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="300" cy="318" rx="250" ry="30" fill="#000" opacity=".12"/>
-      <ellipse cx="300" cy="200" rx="230" ry="112" fill="#f3efe4"/>
-      <ellipse cx="300" cy="196" rx="186" ry="88" fill="#fffdf6"/>
-      <path d="M150 210 q-10 -70 70 -70 q70 0 60 60 q-6 40 -60 40 q-60 0 -70 -30z" fill="#f2e6c4"/>
-      <g fill="#e8d7a6"><circle cx="190" cy="190" r="6"/><circle cx="215" cy="170" r="6"/><circle cx="240" cy="200" r="6"/><circle cx="205" cy="215" r="6"/><circle cx="250" cy="170" r="6"/></g>
-      <path d="M300 170 q40 -50 110 -20 q50 30 20 70 q-30 40 -100 20 q-60 -20 -30 -70z" fill="#a0521f"/>
-      <path d="M320 170 q40 -36 90 -12 q30 20 10 44" fill="none" stroke="#c96f2c" stroke-width="8" stroke-linecap="round"/>
-      <g fill="#3f7a36"><ellipse cx="380" cy="262" rx="26" ry="14"/><ellipse cx="350" cy="270" rx="22" ry="12"/><ellipse cx="410" cy="250" rx="20" ry="11"/></g>
-      <path d="M470 230 A30 30 0 0 1 530 230 Z" fill="#ffe14d"/>
-      <g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M260 110 q-14 -20 0 -40 q14 -20 0 -40"/><path d="M360 104 q-14 -20 0 -40 q14 -20 0 -40"/></g>
-    </symbol>
-    <symbol id="baking" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="300" cy="312" rx="250" ry="28" fill="#000" opacity=".12"/>
-      <rect x="60" y="270" width="480" height="40" rx="14" fill="#c98a4b"/>
-      <path d="M120 280 q0 -150 180 -150 q180 0 180 150z" fill="#d98a3a"/>
-      <path d="M140 270 q10 -120 160 -124 q-120 20 -130 124z" fill="#e9a659"/>
-      <g fill="none" stroke="#f6d39b" stroke-width="9" stroke-linecap="round"><path d="M210 190 l30 -30"/><path d="M270 196 l30 -34"/><path d="M330 196 l30 -32"/><path d="M390 200 l22 -24"/></g>
-      <rect x="420" y="80" width="160" height="22" rx="11" fill="#e0a66a" transform="rotate(20 500 91)"/>
-      <g fill="#fff" opacity=".6"><circle cx="100" cy="120" r="4"/><circle cx="130" cy="96" r="3"/><circle cx="90" cy="80" r="3"/></g>
-    </symbol>
-    <symbol id="desserts" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="300" cy="316" rx="230" ry="28" fill="#000" opacity=".12"/>
-      <ellipse cx="300" cy="270" rx="210" ry="40" fill="#fffdf6"/>
-      <path d="M160 250 L300 130 L460 250 Z" fill="#f6e2c0"/>
-      <path d="M160 250 L460 250 L460 200 L300 90 L160 200 Z" fill="#fff3dc"/>
-      <path d="M160 200 L300 90 L460 200" fill="none" stroke="#b5651d" stroke-width="14" stroke-linejoin="round"/>
-      <rect x="160" y="218" width="300" height="12" fill="#d98a3a"/>
-      <rect x="160" y="238" width="300" height="12" fill="#7a3b22"/>
-      <g fill="#b0123a"><circle cx="290" cy="80" r="16"/><circle cx="318" cy="88" r="12"/></g>
-      <path d="M296 66 q10 -22 26 -26" fill="none" stroke="#3f7a36" stroke-width="5" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="lunch" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="300" cy="316" rx="240" ry="28" fill="#000" opacity=".12"/>
-      <rect x="80" y="250" width="440" height="50" rx="20" fill="#f3efe4"/>
-      <path d="M120 250 L300 110 L300 250 Z" fill="#e9b872"/>
-      <path d="M126 236 L296 104" stroke="#3f7a36" stroke-width="12" stroke-linecap="round"/>
-      <path d="M132 224 L294 98" stroke="#e2571e" stroke-width="9" stroke-linecap="round"/>
-      <path d="M138 212 L292 92" stroke="#ffd24a" stroke-width="9" stroke-linecap="round"/>
-      <path d="M140 206 L300 80 L300 96 Z" fill="#d9a35a"/>
-      <path d="M320 250 L500 250 L380 130 Z" fill="#e9b872"/>
-      <path d="M330 240 L388 140 L480 240" fill="none" stroke="#7a3b22" stroke-width="10" stroke-linejoin="round"/>
-      <g fill="#3f7a36"><circle cx="460" cy="150" r="16"/><circle cx="490" cy="170" r="12"/></g>
-    </symbol>
-    <symbol id="salads" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="300" cy="318" rx="240" ry="30" fill="#000" opacity=".12"/>
-      <path d="M100 170 Q110 300 300 304 Q490 300 500 170 Z" fill="#fffdf6"/>
-      <ellipse cx="300" cy="170" rx="200" ry="54" fill="#f3efe4"/>
-      <g fill="#5aa84b"><ellipse cx="200" cy="160" rx="50" ry="26"/><ellipse cx="300" cy="148" rx="56" ry="28"/><ellipse cx="400" cy="160" rx="50" ry="26"/><ellipse cx="250" cy="186" rx="46" ry="20"/><ellipse cx="360" cy="186" rx="46" ry="20"/></g>
-      <g fill="#3f7a36"><ellipse cx="230" cy="150" rx="30" ry="14"/><ellipse cx="340" cy="140" rx="30" ry="14"/></g>
-      <g fill="#e2312a"><circle cx="270" cy="160" r="14"/><circle cx="380" cy="150" r="13"/><circle cx="320" cy="182" r="12"/></g>
-      <g fill="#d9f0c8" stroke="#5aa84b" stroke-width="3"><circle cx="190" cy="180" r="13"/><circle cx="420" cy="182" r="13"/></g>
-      <g fill="#2a2140"><ellipse cx="300" cy="166" rx="7" ry="5"/><ellipse cx="230" cy="176" rx="7" ry="5"/></g>
-    </symbol>
-    <symbol id="sides" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="300" cy="316" rx="260" ry="28" fill="#000" opacity=".12"/>
-      <path d="M50 200 Q56 290 160 292 Q264 290 270 200 Z" fill="#244a2c"/><ellipse cx="160" cy="200" rx="110" ry="30" fill="#f2e6c4"/>
-      <g fill="#e8d7a6"><circle cx="130" cy="196" r="6"/><circle cx="160" cy="188" r="6"/><circle cx="190" cy="198" r="6"/><circle cx="150" cy="206" r="6"/></g>
-      <path d="M300 210 Q306 290 410 292 Q514 290 520 210 Z" fill="#fffdf6"/><ellipse cx="410" cy="210" rx="110" ry="30" fill="#f3efe4"/>
-      <g fill="#3f7a36"><circle cx="370" cy="200" r="18"/><circle cx="410" cy="194" r="20"/><circle cx="450" cy="204" r="18"/></g>
-      <g fill="#e2571e"><rect x="380" y="210" width="20" height="12" rx="4"/><rect x="430" y="214" width="20" height="12" rx="4"/></g>
-      <path d="M200 120 Q204 170 280 172 Q356 170 360 120 Z" fill="#2e3a30"/><ellipse cx="280" cy="120" rx="80" ry="22" fill="#f7e6bd"/>
-    </symbol>
-    <symbol id="snacks" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="300" cy="318" rx="240" ry="30" fill="#000" opacity=".12"/>
-      <path d="M120 180 Q126 300 300 304 Q474 300 480 180 Z" fill="#244a2c"/>
-      <ellipse cx="300" cy="180" rx="180" ry="48" fill="#1b3a22"/>
-      <g fill="#b9773a" stroke="#8a5224" stroke-width="2">
-        <ellipse cx="220" cy="170" rx="18" ry="10" transform="rotate(-20 220 170)"/><ellipse cx="260" cy="160" rx="18" ry="10" transform="rotate(15 260 160)"/>
-        <ellipse cx="300" cy="172" rx="18" ry="10" transform="rotate(-35 300 172)"/><ellipse cx="340" cy="158" rx="18" ry="10" transform="rotate(25 340 158)"/>
-        <ellipse cx="380" cy="172" rx="18" ry="10" transform="rotate(-10 380 172)"/><ellipse cx="240" cy="190" rx="18" ry="10" transform="rotate(30 240 190)"/>
-        <ellipse cx="320" cy="192" rx="18" ry="10" transform="rotate(-25 320 192)"/><ellipse cx="360" cy="190" rx="18" ry="10" transform="rotate(10 360 190)"/>
-        <ellipse cx="280" cy="150" rx="18" ry="10" transform="rotate(-5 280 150)"/>
-      </g>
-      <g fill="#b9773a"><ellipse cx="520" cy="280" rx="18" ry="10"/><ellipse cx="80" cy="290" rx="18" ry="10" transform="rotate(30 80 290)"/></g>
-    </symbol>
-    <symbol id="drinks" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="300" cy="320" rx="240" ry="26" fill="#000" opacity=".12"/>
-      <path d="M140 80 L170 300 L270 300 L300 80 Z" fill="#fff" opacity=".55"/>
-      <path d="M148 130 L172 296 L268 296 L292 130 Z" fill="#fff6a8"/>
-      <g fill="#fff" opacity=".8"><rect x="180" y="150" width="34" height="30" rx="6"/><rect x="226" y="180" width="34" height="30" rx="6"/></g>
-      <circle cx="290" cy="90" r="36" fill="#ffe14d"/><circle cx="290" cy="90" r="28" fill="#fff3a6"/>
-      <g stroke="#3f7a36" stroke-width="8" stroke-linecap="round"><line x1="230" y1="70" x2="250" y2="40"/></g>
-      <path d="M350 200 L370 296 L480 296 L500 200 Z" fill="#fffdf6"/>
-      <path d="M500 220 q40 0 36 30 q-4 26 -44 26" fill="none" stroke="#fffdf6" stroke-width="12"/>
-      <ellipse cx="425" cy="200" rx="75" ry="14" fill="#b5651d"/>
-      <g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M400 170 q-14 -20 0 -40 q14 -20 0 -40"/><path d="M450 166 q-14 -20 0 -40 q14 -20 0 -40"/></g>
-    </symbol>
-    <symbol id="party" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="300" cy="318" rx="260" ry="28" fill="#000" opacity=".12"/>
-      <rect x="60" y="150" width="480" height="150" rx="30" fill="#c98a4b"/>
-      <rect x="76" y="164" width="448" height="122" rx="22" fill="#e0a66a"/>
-      <path d="M340 260 A70 70 0 0 1 480 260 Z" fill="#3f7a36"/><path d="M350 260 A60 60 0 0 1 470 260 Z" fill="#f05a6a"/>
-      <g fill="#2a2140"><circle cx="390" cy="240" r="4"/><circle cx="420" cy="228" r="4"/><circle cx="440" cy="244" r="4"/></g>
-      <rect x="110" y="190" width="160" height="70" rx="16" fill="#fffdf6"/>
-      <g fill="#3f7a36"><circle cx="150" cy="214" r="4"/><circle cx="190" cy="230" r="4"/><circle cx="230" cy="210" r="4"/></g>
-      <g fill="#f2d48a" stroke="#d9b25a" stroke-width="2"><circle cx="290" cy="190" r="22"/><circle cx="310" cy="236" r="22"/></g>
-    </symbol>
-    <symbol id="brownies" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="300" cy="318" rx="240" ry="28" fill="#000" opacity=".12"/>
-      <rect x="90" y="110" width="420" height="200" rx="20" fill="#9a9a9a"/>
-      <rect x="104" y="122" width="392" height="176" rx="12" fill="#4a2414"/>
-      <g stroke="#2e150b" stroke-width="6"><line x1="235" y1="122" x2="235" y2="298"/><line x1="365" y1="122" x2="365" y2="298"/><line x1="104" y1="210" x2="496" y2="210"/></g>
-      <g fill="#6b3a22" opacity=".8"><rect x="120" y="136" width="60" height="10" rx="5"/><rect x="260" y="150" width="70" height="10" rx="5"/><rect x="390" y="230" width="60" height="10" rx="5"/><rect x="140" y="240" width="50" height="10" rx="5"/></g>
-    </symbol>
-    <symbol id="video" viewBox="0 0 600 360">
-      <rect width="600" height="360" fill="var(--gold)"/>
-      <ellipse cx="300" cy="318" rx="220" ry="26" fill="#000" opacity=".12"/>
-      <rect x="110" y="60" width="380" height="230" rx="26" fill="#1b241c"/>
-      <rect x="128" y="78" width="344" height="194" rx="14" fill="#2e3a30"/>
-      <circle cx="300" cy="175" r="56" fill="#e2571e"/>
-      <path d="M284 145 L284 205 L334 175 Z" fill="#fff"/>
-      <rect x="150" y="250" width="300" height="8" rx="4" fill="#5b6659"/><rect x="150" y="250" width="120" height="8" rx="4" fill="#e2571e"/>
-    </symbol>
-  </defs>
-</svg>
 
 <script>window.R = [];</script>
 <script src="/recipes/breakfast.js"></script>

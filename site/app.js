@@ -8,18 +8,18 @@
 
 /* ---------- data ---------- */
 const SECTIONS = [
-  {id:'breakfast', name:'Breakfast', emoji:'🍳'},
-  {id:'lunch', name:'Lunch', emoji:'🥙'},
-  {id:'dinner', name:'Dinner', emoji:'🍲'},
-  {id:'soup', name:'Soup', emoji:'🥣'},
-  {id:'salads', name:'Salads', emoji:'🥗'},
-  {id:'sides', name:'Sides', emoji:'🍚'},
-  {id:'snacks', name:'Snacks', emoji:'🥨'},
-  {id:'party', name:'Party snacks', emoji:'🎉'},
-  {id:'baking', name:'Baking', emoji:'🥧'},
-  {id:'desserts', name:'Desserts', emoji:'🍰'},
-  {id:'drinks', name:'Drinks', emoji:'☕'},
-  {id:'video', name:'Video recipes', emoji:'▶️', note:'Dishes we’ve made from a video. The video is the recipe.'},
+  {id:'breakfast', hue:45, name:'Breakfast', emoji:'🍳'},
+  {id:'lunch', hue:150, name:'Lunch', emoji:'🥙'},
+  {id:'dinner', hue:20, name:'Dinner', emoji:'🍲'},
+  {id:'soup', hue:35, name:'Soup', emoji:'🥣'},
+  {id:'salads', hue:110, name:'Salads', emoji:'🥗'},
+  {id:'sides', hue:80, name:'Sides', emoji:'🍚'},
+  {id:'snacks', hue:280, name:'Snacks', emoji:'🥨'},
+  {id:'party', hue:330, name:'Party snacks', emoji:'🎉'},
+  {id:'baking', hue:25, name:'Baking', emoji:'🥧'},
+  {id:'desserts', hue:350, name:'Desserts', emoji:'🍰'},
+  {id:'drinks', hue:200, name:'Drinks', emoji:'☕'},
+  {id:'video', hue:230, name:'Video recipes', emoji:'▶️', note:'Dishes we’ve made from a video. The video is the recipe.'},
 ];
 const RECIPES = (window.R || []).filter(r => r && r.id);
 const BY_ID = new Map(RECIPES.map(r => [r.id, r]));
@@ -45,7 +45,6 @@ const store = {
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
 const hay = r => norm([r.name, r.ar, r.lede, secOf(r.section).name, (r.ingredients || []).map(g => g.item).join(' ')].join(' '));
 const isAr = s => /[\u0600-\u06FF]/.test(s);
-const art = r => `<svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#${esc(r.picture || r.section)}"/></svg>`;
 const fmtMin = m => m < 1 ? Math.round(m * 60) + ' sec' : m >= 60 ? (m / 60 | 0) + ' hr' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min';
 const fmtDate = d => new Date(d).toLocaleDateString(undefined, {month:'short', day:'numeric', year: new Date(d).getFullYear() === new Date().getFullYear() ? undefined : 'numeric'});
 const sub = r => r.kind === 'video' ? 'Video recipe' : r.kind === 'note' ? 'Notes only' : (r.time || (r.serves ? 'Serves ' + r.serves : r.makes) || '');
@@ -90,16 +89,34 @@ function parse(path){
 }
 
 let inApp = false;
-function go(path, {replace = false} = {}){
+let currentRecipe = null;
+function go(path, {replace = false, from = null, dir = 'push'} = {}){
   inApp = true;
   scrollMem.set(location.pathname, scrollY);
   history[replace ? 'replaceState' : 'pushState'](null, '', path);
-  transition(() => render(true));
+  navigate(dir, () => render(true), from);
+}
+function goBack(){
+  if (inApp) { history.back(); return; }
+  const v = parse(location.pathname);
+  go(v.view === 'recipe' ? '/s/' + v.r.section : '/', {replace: true, dir: 'back'});
 }
 
-function transition(fn){
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(fn);
-  else fn();
+/* Page transitions. Push slides the new page in from the right, back slides it out,
+   tab switches cross-fade, and a recipe's name morphs from its list row into the page
+   heading: both carry view-transition-name "title" (the heading always, the row only
+   for the length of one transition). */
+function navigate(dir, fn, from, leaving){
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return; }
+  const root = document.documentElement;
+  root.dataset.nav = dir;
+  const named = from && from.querySelector('.vt');
+  if (named && !named.closest('.recipe')) named.style.viewTransitionName = 'title';
+  const t = document.startViewTransition(() => {
+    fn();
+    if (dir === 'back' && leaving) { const el = $(`a[href="/r/${leaving}"] .vt`); if (el) el.style.viewTransitionName = 'title'; }
+  });
+  t.finished.finally(() => { delete root.dataset.nav; $$('.row .vt,.tile .vt').forEach(e => e.style.viewTransitionName = ''); });
 }
 
 document.addEventListener('click', e => {
@@ -109,9 +126,24 @@ document.addEventListener('click', e => {
   if (!href.startsWith('/') || href.startsWith('//')) return;
   e.preventDefault();
   if (href === location.pathname) { scrollTo({top:0, behavior:'smooth'}); return; }
-  go(href);
+  go(href, {from: a, dir: a.closest('#tabbar') ? 'tab' : 'push'});
 });
-addEventListener('popstate', () => transition(() => render(false)));
+addEventListener('popstate', () => { const leaving = currentRecipe; navigate('back', () => render(false), null, leaving); });
+
+/* Swipe in from the left edge to go back. Only in the installed app: Safari already
+   does this itself, and two backs from one swipe would be worse than none. */
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let edge = null;
+addEventListener('touchstart', e => {
+  const t = e.touches[0];
+  edge = standalone && t.clientX < 24 && location.pathname !== '/' && !document.body.matches('.cooking,.sheet-open') ? {x: t.clientX, y: t.clientY} : null;
+}, {passive:true});
+addEventListener('touchend', e => {
+  if (!edge) return;
+  const t = e.changedTouches[0], dx = t.clientX - edge.x, dy = Math.abs(t.clientY - edge.y);
+  edge = null;
+  if (dx > 70 && dx > dy * 1.5) goBack();
+}, {passive:true});
 
 /* old cookbook links used #recipe-id */
 if (location.hash.length > 1) {
@@ -125,13 +157,15 @@ function render(isPush){
   cleanup.forEach(f => f()); cleanup = [];
   document.body.classList.remove('scrolled');
   const v = parse(location.pathname);
+  currentRecipe = v.view === 'recipe' ? v.r.id : null;
   $$('#tabbar a').forEach(a => a.toggleAttribute('aria-current', false));
   const tab = v.view === 'saved' ? 'saved' : v.view === 'backlog' ? 'backlog' : 'home';
   $(`#tabbar a[data-tab=${tab}]`).setAttribute('aria-current', 'page');
   if (v.view === 'recipe') renderRecipe(v.r);
   else if (v.view === 'saved') renderSaved();
   else if (v.view === 'backlog') renderBacklog();
-  else renderHome(v.sec);
+  else if (v.sec) renderSection(v.sec);
+  else renderHome();
   const y = isPush ? 0 : (scrollMem.get(location.pathname) || 0);
   scrollTo(0, y);
   onScroll();
@@ -142,64 +176,120 @@ function onScroll(){ document.body.classList.toggle('scrolled', scrollY > scroll
 addEventListener('scroll', onScroll, {passive:true});
 
 /* ---------- shared bits ---------- */
+const count = id => RECIPES.filter(r => r.section === id).length;
+const meta = r => [
+  cookLog(r.id).length ? '<span class="badge">Cooked</span>' : '',
+  esc(sub(r)),
+  r.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(r.ar)}</span>` : '',
+].filter(Boolean).join('<span class="dot"></span>');
 const row = r => `<a class="row" href="/r/${r.id}">
-  <span class="th">${art(r)}</span>
-  <span class="tx"><b>${esc(r.name)}</b>${r.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(r.ar)}</span>` : ''}<small>${cookLog(r.id).length ? '<span class="badge">Cooked</span>' : ''}${esc(sub(r))}</small></span>
+  <span class="tx"><b class="vt">${esc(r.name)}</b><small>${meta(r)}</small></span>
   ${saved.has(r.id) ? I.heartFill : ''}${I.chev}</a>`;
-const tile = r => `<a class="tile" href="/r/${r.id}"><div class="art">${art(r)}</div><b>${esc(r.name)}</b><small>${esc(sub(r))}</small></a>`;
+const tile = r => {
+  const l = cookLog(r.id);
+  return `<a class="tile" href="/r/${r.id}"><span class="k">${l.length ? 'Cooked ' + esc(fmtDate(l[0])) : esc(secOf(r.section).name)}</span><b class="vt">${esc(r.name)}</b><small>${esc(sub(r))}</small></a>`;
+};
 const topbar = title => `<header class="topbar"><div class="in"><span class="mini">${esc(title)}</span></div></header>`;
-
-/* ---------- home ---------- */
-let query = '';
-function renderHome(sec){
-  scrollThreshold = 50;
-  const count = id => RECIPES.filter(r => r.section === id).length;
-  app.innerHTML = `<div class="view">
-    ${topbar(sec ? secOf(sec).name : 'Cookbook')}
-    <div class="wrap">
-      <div class="big"><div class="eyebrow">${RECIPES.length} recipes</div><h1>${sec ? esc(secOf(sec).name) : 'Cookbook'}</h1></div>
-      <form class="search ${query ? 'has' : ''}" role="search" id="find">${I.search}
-        <input id="q" type="search" placeholder="Recipes, ingredients, عربي" aria-label="Search recipes or ingredients" autocomplete="off" autocorrect="off" enterkeyhint="search" value="${esc(query)}">
-        <button class="clear" type="button" aria-label="Clear search">${I.clear}</button>
-      </form>
-      <nav class="chips" aria-label="Sections">
-        <a class="chip" href="/" aria-pressed="${!sec}">All</a>
-        ${SECTIONS.filter(s => count(s.id)).map(s => `<a class="chip" href="/s/${s.id}" aria-pressed="${sec === s.id}">${esc(s.name)} <span class="n">${count(s.id)}</span></a>`).join('')}
-      </nav>
-      <div id="results"></div>
-      <p class="foot">Ticks, servings, timers and favourites are kept on this phone.</p>
-    </div></div>`;
-  const q = $('#q'), form = $('#find'), res = $('#results');
-  const draw = () => { res.innerHTML = results(sec); form.classList.toggle('has', !!query); };
-  q.addEventListener('input', () => { query = q.value; draw(); });
-  form.addEventListener('submit', e => { e.preventDefault(); q.blur(); });
-  $('.clear', form).addEventListener('click', () => { query = ''; q.value = ''; draw(); q.focus(); });
-  draw();
-  const cur = $('.chip[aria-pressed=true]');
-  if (cur && sec) cur.scrollIntoView({inline:'center', block:'nearest'});
+const backbar = (title, href, acts = '<span class="round-space"></span>') => `<div class="float-bar">
+  <a class="round" href="${href}" id="back" aria-label="Back">${I.back}</a>
+  <span class="t">${esc(title)}</span>${acts}</div>`;
+function wireBack(){
+  $('#back').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); goBack(); });
 }
 
-function results(sec){
-  const words = norm(query.trim()).split(/\s+/).filter(Boolean);
-  const pool = RECIPES.filter(r => !sec || r.section === sec);
-  if (words.length) {
-    const hits = pool.filter(r => { const h = hay(r); return words.every(w => h.includes(w)); })
-      .sort((a, b) => (norm(b.name).includes(words[0]) - norm(a.name).includes(words[0])));
-    if (!hits.length) return `<div class="empty"><div class="big-ico">🧐</div><b>Nothing for “${esc(query.trim())}”</b>Try an ingredient, like dill or lamb.</div>`;
-    return `<section class="sec"><div class="sec-h"><h2>Results</h2><span class="count">${hits.length}</span></div><div class="list">${hits.map(row).join('')}</div></section>`;
-  }
-  let out = '';
-  if (!sec) {
-    const recent = store.get('cb:recent', []).map(id => BY_ID.get(id)).filter(Boolean).slice(0, 8);
-    if (recent.length) out += `<section class="sec"><div class="sec-h"><h2>Jump back in</h2></div><div class="rail">${recent.map(tile).join('')}</div></section>`;
-  }
-  for (const s of SECTIONS) {
-    const rs = pool.filter(r => r.section === s.id);
-    if (!rs.length) continue;
-    out += `<section class="sec"><div class="sec-h"><h2>${esc(s.name)}</h2><span class="count">${rs.length}</span></div>
-      ${s.note ? `<p class="sec-note">${esc(s.note)}</p>` : ''}<div class="list">${rs.map(row).join('')}</div></section>`;
-  }
-  return out;
+/* ---------- home ---------- */
+function cookedLately(){
+  const log = store.get('cb:log', {});
+  const cooked = Object.keys(log).filter(id => BY_ID.has(id) && log[id].length).sort((a, b) => log[b][0] - log[a][0]);
+  return [...new Set([...cooked, ...store.get('cb:recent', [])])].map(id => BY_ID.get(id)).filter(Boolean).slice(0, 8);
+}
+
+function renderHome(){
+  scrollThreshold = 50;
+  const lately = cookedLately();
+  app.innerHTML = `<div class="view">
+    ${topbar('Cookbook')}
+    <div class="wrap">
+      <div class="big"><h1>Cookbook</h1><p class="sub">${RECIPES.length} recipes</p></div>
+      <button class="search-btn" id="find" aria-label="Search recipes">${I.search}<span>Recipes, ingredients, <span class="ar" lang="ar">عربي</span></span></button>
+      ${lately.length ? `<section class="sec"><div class="sec-h plain"><h2>Cooked lately</h2></div><div class="rail">${lately.map(tile).join('')}</div></section>` : ''}
+      <section class="sec"><div class="sec-h plain"><h2>Sections</h2></div>
+        <div class="grid">${SECTIONS.filter(s => count(s.id)).map(s =>
+          `<a class="stile" href="/s/${s.id}" style="--h:${s.hue}"><b>${esc(s.name)}</b><span>${count(s.id)}</span></a>`).join('')}</div>
+      </section>
+      <p class="foot">Ticks, servings, timers and favourites are kept on this phone.</p>
+    </div></div>`;
+  $('#find').addEventListener('click', openSearch);
+}
+
+function renderSection(sec){
+  scrollThreshold = 50;
+  const s = secOf(sec), rs = RECIPES.filter(r => r.section === sec);
+  app.innerHTML = `<div class="view">
+    ${backbar(s.name, '/')}
+    <div class="wrap">
+      <div class="big"><h1>${esc(s.name)}</h1><p class="sub">${rs.length} recipes${s.note ? '. ' + esc(s.note) : ''}</p></div>
+      <div class="list top">${rs.map(row).join('')}</div>
+    </div></div>`;
+  wireBack();
+}
+
+/* ---------- search sheet ---------- */
+function searchHits(q){
+  const words = norm(q.trim()).split(/\s+/).filter(Boolean);
+  return RECIPES.filter(r => { const h = hay(r); return words.every(w => h.includes(w)); })
+    .sort((a, b) => (norm(b.name).includes(words[0]) - norm(a.name).includes(words[0])));
+}
+function openSearch(){
+  const el = document.createElement('div');
+  el.className = 'search-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Search');
+  el.innerHTML = `<div class="ss-top">
+      <form class="search" role="search">${I.search}
+        <input type="search" placeholder="Recipes, ingredients, عربي" aria-label="Search recipes or ingredients" autocomplete="off" autocorrect="off" enterkeyhint="search">
+        <button class="clear" type="button" aria-label="Clear search">${I.clear}</button></form>
+      <button class="cancel" type="button">Cancel</button></div>
+    <div class="ss-body wrap"></div>`;
+  document.body.appendChild(el);
+  document.body.classList.add('sheet-open');
+  const q = $('input', el), form = $('form', el), body = $('.ss-body', el);
+  q.focus();
+  requestAnimationFrame(() => el.classList.add('open'));
+  const remember = () => { const v = q.value.trim(); if (v) store.set('cb:searches', [v, ...store.get('cb:searches', []).filter(x => x !== v)].slice(0, 6)); };
+  const draw = () => {
+    const v = q.value.trim();
+    form.classList.toggle('has', !!v);
+    if (!v) {
+      const recent = store.get('cb:searches', []);
+      body.innerHTML = recent.length
+        ? `<div class="sec-h plain"><h2>Recent</h2><button class="mini-btn" data-clear-recent>Clear</button></div>
+           <ul class="recents">${recent.map(s => `<li><button data-q="${esc(s)}">${I.search}<span>${esc(s)}</span></button></li>`).join('')}</ul>`
+        : `<p class="ss-hint">Search by name, by an ingredient you have, or in Arabic.</p>`;
+      return;
+    }
+    const hits = searchHits(v);
+    body.innerHTML = hits.length
+      ? `<p class="ss-count">${hits.length} ${hits.length === 1 ? 'recipe' : 'recipes'}</p><div class="list top">${hits.map(row).join('')}</div>`
+      : `<div class="empty"><b>Nothing for “${esc(v)}”</b>Try an ingredient, like dill or lamb.</div>`;
+  };
+  const close = (animate = true) => {
+    document.body.classList.remove('sheet-open');
+    document.removeEventListener('keydown', key);
+    if (!animate) { el.remove(); return; }
+    el.classList.remove('open'); setTimeout(() => el.remove(), 350);
+  };
+  const key = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', key);
+  q.addEventListener('input', draw);
+  form.addEventListener('submit', e => { e.preventDefault(); remember(); q.blur(); });
+  $('.clear', el).addEventListener('click', () => { q.value = ''; draw(); q.focus(); });
+  $('.cancel', el).addEventListener('click', () => close());
+  body.addEventListener('click', e => {
+    const r = e.target.closest('[data-q]');
+    if (r) { q.value = r.dataset.q; draw(); return; }
+    if (e.target.closest('[data-clear-recent]')) { store.set('cb:searches', []); draw(); return; }
+    if (e.target.closest('a.row')) { remember(); close(false); }
+  });
+  draw();
 }
 
 /* ---------- saved ---------- */
@@ -207,9 +297,9 @@ function renderSaved(){
   scrollThreshold = 50;
   const rs = [...saved].map(id => BY_ID.get(id)).filter(Boolean);
   app.innerHTML = `<div class="view">${topbar('Saved')}<div class="wrap">
-    <div class="big"><div class="eyebrow">Favourites</div><h1>Saved</h1></div>
-    ${rs.length ? `<div class="list" style="margin-top:14px">${rs.map(row).join('')}</div>`
-      : `<div class="empty"><div class="big-ico">🤍</div><b>Nothing saved yet</b>Tap the heart on a recipe to keep it here.</div>`}
+    <div class="big"><h1>Saved</h1><p class="sub">${rs.length} recipes</p></div>
+    ${rs.length ? `<div class="list" style="border-top:.5px solid var(--line);margin-top:10px">${rs.map(row).join('')}</div>`
+      : `<div class="empty"><b>Nothing saved yet</b>Tap the heart on a recipe to keep it here.</div>`}
   </div></div>`;
 }
 
@@ -218,8 +308,7 @@ function renderBacklog(){
   scrollThreshold = 50;
   const n = BACKLOG.reduce((a, g) => a + g.items.length, 0);
   app.innerHTML = `<div class="view">${topbar('To try')}<div class="wrap">
-    <div class="big"><div class="eyebrow">${n} ideas</div><h1>To try</h1></div>
-    <p class="lede" style="margin-top:4px">Dishes we want to make someday, with the link where there is one.</p>
+    <div class="big"><h1>To try</h1><p class="sub">${n} dishes we want to make someday</p></div>
     ${BACKLOG.map(g => `<section class="bl"><h2>${esc(g.group)}</h2><ul>${g.items.map(i => {
       const t = `<span class="tx"><span${isAr(i.t) ? ' class="ar" dir="rtl" lang="ar"' : ''}>${esc(i.t)}</span>${i.note ? `<small>${esc(i.note)}</small>` : ''}</span>`;
       return `<li>${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${t}${I.ext}</a>` : `<div class="it">${t}</div>`}</li>`;
@@ -254,21 +343,17 @@ function renderRecipe(r){
   ].filter(Boolean);
 
   app.innerHTML = `<div class="view recipe">
-    <div class="float-bar">
-      <a class="round" href="/s/${r.section}" id="back" aria-label="Back">${I.back}</a>
-      <span class="t">${esc(r.name)}</span>
-      <div class="acts">
+    ${backbar(r.name, '/s/' + r.section, `<div class="acts">
         <button class="round" id="share" aria-label="Share">${I.share}</button>
         <button class="round ${saved.has(r.id) ? 'on' : ''}" id="save" aria-label="Save" aria-pressed="${saved.has(r.id)}">${I.heart}</button>
-      </div>
-    </div>
-    <div class="hero"><div class="art" role="img" aria-label="">${art(r)}</div></div>
-    <div class="sheet"><div class="wrap">
+      </div>`)}
+    ${r.photo ? `<div class="hero"><img src="${esc(r.photo)}" alt="${esc(r.name)}"></div>` : ''}
+    <div class="wrap wide"><div class="head">
       <a class="crumb" href="/s/${r.section}">${esc(secOf(r.section).name)}</a>
-      <div class="title"><h1>${esc(r.name)}</h1>${r.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(r.ar)}</span>` : ''}</div>
-      ${r.lede ? `<p class="lede">${esc(r.lede)}</p>` : ''}
+      <div class="title"><h1 class="vt" style="view-transition-name:title">${esc(r.name)}</h1>${r.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(r.ar)}</span>` : ''}</div>
+      ${r.lede ? `<p class="lede">${esc(r.lede)}</p>` : ''}</div>
       ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
-      ${pills.length ? `<div class="verdict">${pills.map(p => `<span class="pill">${I.check.replace('<svg', '<svg width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:3"')} ${esc(p)}</span>`).join('')}</div>` : ''}
+      ${pills.length ? `<div class="verdict">${pills.map(p => `<span class="pill">${I.check.replace('<svg', '<svg width="16" height="16" style="fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"')}${esc(p)}</span>`).join('')}</div>` : ''}
       ${(r.links || []).length ? `<div class="links">${r.links.map((l, i) => `<a class="btn ${i ? 'ghost' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${i ? '' : I.play}${esc(l.t)}</a>`).join('')}</div>` : ''}
       ${hasBoth ? `<div class="seg" role="tablist" data-on="${st.tab}"><span class="knob"></span>
         <button role="tab" aria-selected="${st.tab === 0}" data-tab="0">Ingredients</button>
@@ -287,20 +372,18 @@ function renderRecipe(r){
           <ol class="steps">${stepsHtml(steps, st)}</ol>
         </section>` : ''}
       </div>
-      ${tips.length ? `<section class="tips"><h2 class="serif" style="font-size:24px">Tips</h2>${tips.map(t => `<div class="tip"><h3>${esc(t.h)}</h3><p>${esc(t.p)}</p></div>`).join('')}</section>` : ''}
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:28px">
-        <button class="btn ghost" id="print">${I.print.replace('<svg', '<svg style="fill:none;stroke:currentColor;stroke-width:2"')}Print</button>
-        <button class="btn ghost" id="made">${I.check.replace('<svg', '<svg style="fill:none;stroke:currentColor;stroke-width:2.6"')}We made this</button>
+      ${tips.length ? `<section class="tips"><h2>Tips</h2>${tips.map(t => `<div class="tip"><h3>${esc(t.h)}</h3><p>${esc(t.p)}</p></div>`).join('')}</section>` : ''}
+      <div class="end-acts">
+        <button class="btn ghost" id="made">${I.check}We made this</button>
+        <button class="btn ghost" id="print">${I.print}Print</button>
       </div>
-    </div></div>
-    ${nSteps ? `<div class="cook-cta"><button class="btn" id="cook">${I.play} Start cooking</button></div>` : ''}
+    </div>
+    ${nSteps ? `<div class="cook-cta"><button class="btn" id="cook"><span>${I.play}Start cooking</span><small>${nSteps} steps</small></button></div>` : ''}
   </div>`;
 
-  scrollThreshold = Math.max(60, $('.hero').offsetHeight - 90);
+  scrollThreshold = 70;
 
-  $('#back').addEventListener('click', e => {
-    if (inApp) { e.preventDefault(); e.stopPropagation(); history.back(); }
-  });
+  wireBack();
   $('#save').addEventListener('click', e => {
     const on = toggleSaved(r.id);
     e.currentTarget.classList.toggle('on', on); e.currentTarget.setAttribute('aria-pressed', on);
@@ -317,7 +400,7 @@ function renderRecipe(r){
     print();
     if (hasBoth) $$('.pane').forEach((p, i) => p.hidden = i !== st.tab);
   });
-  $('#made').addEventListener('click', () => { logCooked(r.id); toast('Logged. Nice one 👨‍🍳'); render(false); });
+  $('#made').addEventListener('click', () => { logCooked(r.id); toast('Logged as cooked'); render(false); });
 
   $$('.seg button').forEach(b => b.addEventListener('click', () => {
     st.tab = +b.dataset.tab; save();
@@ -421,7 +504,7 @@ function openCook(r, st, save){
     const card = document.createElement('div');
     if (at >= cards.length) {
       card.className = 'card end';
-      card.innerHTML = `<div class="big-ico">🍽️</div><h2>Sahtein!</h2><p>That’s every step of ${esc(r.name)}.</p>`;
+      card.innerHTML = `<div class="mark">${I.check}</div><h2>Sahtein!</h2><p>That’s every step of ${esc(r.name)}.</p>`;
     } else {
       card.className = 'card';
       card.innerHTML = `<div class="k">Step ${at + 1} of ${cards.length}</div>
@@ -442,7 +525,7 @@ function openCook(r, st, save){
     next.textContent = at >= cards.length ? 'We made it' : at === cards.length - 1 ? 'Finish' : 'Next step';
   }
   function move(d){
-    if (d > 0 && at >= cards.length) { logCooked(r.id); close(); toast('Logged. Sahtein 👨‍🍳'); render(false); return; }
+    if (d > 0 && at >= cards.length) { logCooked(r.id); close(); toast('Logged as cooked'); render(false); return; }
     if (d > 0 && cards[at] && !st.steps.includes(cards[at].i)) { st.steps.push(cards[at].i); save(); }
     const n = Math.max(0, Math.min(cards.length, at + d));
     if (n === at) return;
@@ -507,6 +590,7 @@ function startTimer(min, lab){
   toast(`${fmtMin(min)} timer started`);
 }
 function drawTimers(){
+  document.body.style.setProperty('--tn', timers.length);
   tWrap.innerHTML = timers.map(t => `<div class="tm" data-id="${t.id}"><span class="lab">${esc(t.lab)}</span><span class="t"></span><button data-stop>${'Stop'}</button></div>`).join('');
   $$('[data-stop]', tWrap).forEach(b => b.addEventListener('click', () => {
     const id = +b.closest('.tm').dataset.id;
@@ -536,23 +620,6 @@ function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800);
 }
-
-/* ---------- soup picture details (deterministic noodles and veg) ---------- */
-(function drawSoup(){
-  const n = document.querySelector('#soup .noodles'), bits = document.querySelector('#soup .bits');
-  if (!n || !bits) return;
-  let s = 7;
-  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-  let p = '';
-  for (let i = 0; i < 9; i++) { const x = 160 + rnd() * 260, y = 150 + rnd() * 40; p += `<path d="M${x} ${y} q12 -10 24 0 t24 0 t24 0"/>`; }
-  n.innerHTML = p;
-  let b = '';
-  [[190,168],[250,190],[330,158],[395,182],[300,200],[430,160]].forEach(([x, y]) => { b += `<ellipse cx="${x}" cy="${y}" rx="15" ry="8" fill="#e2571e"/><ellipse cx="${x}" cy="${y - 1}" rx="9" ry="4" fill="#f58a4e"/>`; });
-  [[220,150],[360,190],[280,140],[410,150]].forEach(([x, y]) => { b += `<rect x="${x - 12}" y="${y - 7}" width="24" height="14" rx="5" fill="#f2efe4"/><rect x="${x - 12}" y="${y - 7}" width="24" height="5" rx="3" fill="#fff"/>`; });
-  [[175,185],[315,175],[455,175],[240,205],[370,145]].forEach(([x, y]) => { b += `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#5aa84b" stroke-width="4"/>`; });
-  for (let i = 0; i < 14; i++) { const x = 170 + rnd() * 270, y = 145 + rnd() * 55, a = rnd() * 180; b += `<g transform="translate(${x} ${y}) rotate(${a})" stroke="#2f7a2a" stroke-width="2.5" stroke-linecap="round"><line x1="-10" y1="0" x2="10" y2="0"/><line x1="-4" y1="0" x2="-8" y2="-6"/><line x1="2" y1="0" x2="-2" y2="-6"/><line x1="2" y1="0" x2="-2" y2="6"/></g>`; }
-  bits.innerHTML = b;
-})();
 
 /* ---------- go ---------- */
 render(false);

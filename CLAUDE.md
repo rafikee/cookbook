@@ -10,28 +10,54 @@ A static site, no framework, **no build step**. nginx serves `site/` as-is.
 
 ```
 site/
-  index.html            shell: meta tags, tab bar, SVG picture symbols, <script> tags
+  index.html            shell: meta tags, tab bar, <script> tags
   styles.css            all styles, including print and cook mode
-  app.js                router + every view (home, section, recipe, cook mode, saved, to-try)
+  app.js                router, page transitions + every view (home, section, search sheet,
+                        recipe, cook mode, saved, to-try)
   sw.js                 service worker: network first, cache fallback (works offline)
   manifest.webmanifest  "Add to Home Screen" app
   recipes/<section>.js  the recipe data, one file per section
   recipes/backlog.js    the "To try" list (window.BACKLOG)
-  fonts/ icons/         self-hosted Fraunces, Figtree, Noto Naskh Arabic; app icons
+  fonts/ icons/         self-hosted Noto Naskh Arabic (everything else is the system font); app icons
+tmp-preview/            local screenshots, gitignored
 Dockerfile, nginx.conf  nginx:alpine, SPA fallback to index.html
 scripts/dev-server.js   local preview with the same fallback
 ```
 
-Routes: `/`, `/s/<section>`, `/r/<recipe-id>`, `/saved`, `/backlog`. Old artifact links
+Routes: `/` (home: search, cooked lately, section grid), `/s/<section>` (that section's list),
+`/r/<recipe-id>`, `/saved`, `/backlog`. Old artifact links
 (`#recipe-id`) redirect to `/r/recipe-id`.
 
 **Optimised for iPhone first.** Rafik cooks from his phone. Every change must look right at
 390px wide, in light and dark mode, and in the installed home-screen app (safe areas, no
 browser chrome). Desktop is a bonus.
 
-**Slick UI matters to Rafik.** Keep the look: warm paper background, turmeric picture tiles,
-carrot-orange actions, dill green for "done", Fraunces titles, iOS-style large titles,
-glass tab bar, segmented control, bottom sheets. Don't add a UI framework.
+**Slick UI matters to Rafik**, and he asked for "very modern and sleek". The design was
+redone on 2026-12-20 after he called the first version's cartoon pictures bad. Keep this look:
+
+- **No images.** No illustrations, emoji decoration, thumbnails or stock/AI food photos. A recipe
+  has to look finished as text. The only image allowed is a real photo of the dish (see `photo`
+  below), and Rafik said no photos for now.
+- **Type:** the system font (SF Pro on iPhone) for everything, titles included; Noto Naskh only
+  for Arabic. Big bold titles with tight negative tracking, small grey secondary text. Size and
+  weight carry the hierarchy. Don't add a display or serif font back.
+- **Colour:** true white, and true black in dark mode (dark mode is first-class). Greys for
+  secondary text. One accent, a deep green (`--done`, brighter in dark), used only for "done"
+  states: ticks, cooked steps, the finish mark. Actions are ink (black/white), never orange.
+  The only other tint is the faint per-section `hue` on the home grid tiles.
+- **Surfaces:** hairline dividers, not cards. No drop shadows and no boxes inside boxes. The
+  exceptions are the glass pieces, which float: the tab bar (a frosted pill inset from the screen
+  edges), the round back/share/save buttons, and the black Start cooking bar.
+- **Motion:** quick and native. Push slides in from the right, back slides out, tabs cross-fade,
+  and a recipe's name morphs from its list row into the page title (View Transitions, see
+  `navigate()` in app.js). The search sheet and the cook-mode ingredients sheet spring up,
+  ticks pop. Everything is off under reduced motion. Swipe from the left edge goes back, in the
+  installed app only (Safari does it itself in the browser).
+- **Cook mode** is always black with huge text. Running timers sit in an island-style pill
+  under its top bar, and the step content moves down for them, so they never cover the close
+  or Ingredients buttons.
+- iOS-style large titles that collapse into the top bar, the segmented Ingredients/Steps
+  control, bottom sheets. Don't add a UI framework.
 
 ## Adding or changing a recipe
 
@@ -51,7 +77,10 @@ snacks, party, baking, desserts, drinks, video. A new section also needs an entr
   time: 'About 40 min',
   cooked: 'First cooked Dec 4, 2026',   // optional
   verdict: 'Turned out great',          // optional
-  picture: 'soup',                      // optional SVG <symbol> id in index.html; defaults to the section's
+  photo: '/photos/<id>.jpg',             // optional, unused so far: a real photo of the dish. When set,
+                                        // the recipe page shows it full width at the top. Put the
+                                        // file in site/photos/. Nothing else should be an image.
+  picture: 'soup',                      // ignored since 2026-12-20 (the cartoon pictures were removed)
   kind: 'video' | 'note',               // optional: video = the link is the recipe; note = tips only
   links: [{t:'Watch the video', url:'https://...'}],
   ingredients: [
