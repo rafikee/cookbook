@@ -182,5 +182,36 @@ window.R.push(
       {t:'<b>Rest.</b> Leave it about an hour, then shape and fill.', min:60}
     ],
     tips: [{h:'Translated', p:'From Mama’s Arabic note. Fill with the cheese mix from the fatayer recipe.'}]
+  },
+  {
+    id: 'sweet-potato-red-lentil-mash',
+    section: 'sides',
+    name: 'Sweet potato and red lentil mash',
+    lede: 'Sweet potato and red lentils simmered in one pot until they fall apart, then mashed with ghee and a little cumin.',
+    serves: 2,
+    time: 'About 30 min',
+    cooked: 'First cooked Dec 22, 2026',
+    verdict: 'Solid',
+    ingredients: [
+      {q:.5, u:'lb', item:'sweet potato, peeled, in ½-inch cubes', opt:'about 1 small'},
+      {q:.25, u:'cup', item:'red lentils'},
+      {q:1, u:'cup', item:'water, plus a splash if it gets dry'},
+      {q:2, u:'tsp', item:'ghee'},
+      {text:'A pinch', item:'cumin'},
+      {text:'To taste', item:'salt and black pepper'}
+    ],
+    steps: [
+      {t:'<b>Rinse the lentils.</b> Pick out any little stones, then rinse until the water runs mostly clear.'},
+      {t:'<b>Boil.</b> Put the lentils, sweet potato and water in a small pot. Bring to a boil and skim off the foam.'},
+      {t:'<b>Simmer.</b> Turn the heat to low, partly cover and cook 15 to 20 minutes. Stir now and then, since lentils stick, and add a splash of water if it looks dry. It’s ready when the lentils have fallen apart and the sweet potato squashes easily with a fork.', min:15},
+      {t:'<b>Mash.</b> Mash with a fork, as smooth or lumpy as you like. You want thick oatmeal or loose mashed potatoes, so a spoonful holds its shape.'},
+      {t:'<b>Thicken if it’s runny.</b> Simmer uncovered on medium-low, stirring and scraping the bottom. Stop while it’s still slightly loose, because it thickens as it cools.'},
+      {t:'<b>Finish with ghee.</b> Off the heat, stir in the ghee and cumin, then season with salt and pepper.'}
+    ],
+    tips: [
+      {h:'Go easy on the water', p:'It’s quicker to add a splash than to boil off extra.'},
+      {h:'Serving a toddler', p:'Set their portion aside before you add the salt, and let it cool until just warm. Stir it first, because the middle stays hot.'},
+      {h:'Leftovers', p:'Refrigerate within 2 hours and eat within 3 days, or freeze for up to 2 months. Loosen with a splash of water when you reheat.'}
+    ]
   }
 );
