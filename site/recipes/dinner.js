@@ -1078,5 +1078,39 @@ window.R.push(
       {h:'Easy on Worcestershire', p:'2 tsp is plenty. You can always add a drop more at the end.'},
       {h:'Taste last', p:'Broth and Parmesan are both salty, so salt only at the end.'}
     ]
+  },
+  {
+    id: 'one-pot-tomato-red-lentil-pasta',
+    section: 'dinner',
+    name: 'Tomato and red lentil pasta for toddlers',
+    lede: 'Red lentils, crushed tomatoes and tiny pasta cooked very soft in one pot, then finished with ghee. It ends up like thick oatmeal.',
+    makes: '3 to 4 toddler portions',
+    time: 'About 25 min',
+    cooked: 'First cooked Dec 26, 2026',
+    verdict: 'Good',
+    ingredients: [
+      {q:.25, u:'cup', item:'red lentils', opt:'not green, which take too long'},
+      {q:2, u:'cups', item:'water, plus a splash if it gets dry'},
+      {q:1, u:'cup', item:'crushed canned San Marzano tomatoes'},
+      {q:.75, u:'cup', item:'stelline (tiny star pasta) or any small pasta', opt:'elbows or shells work'},
+      {text:'A spoonful', item:'ghee'},
+      {h:'Optional flavors'},
+      {q:.25, u:'tsp', item:'garlic powder'},
+      {q:.25, u:'tsp', item:'cumin'},
+      {text:'A pinch', item:'dried oregano or basil'},
+      {text:'A small pinch', item:'black pepper'},
+      {text:'A tiny pinch', item:'salt', opt:'skip it if you use Parmesan'},
+      {text:'A spoonful', item:'Parmesan'}
+    ],
+    steps: [
+      {t:'<b>Boil the lentils.</b> Rinse them, then boil in the water.', min:10},
+      {t:'<b>Add the tomatoes and pasta.</b> Stir in any of the optional seasonings now too, except the Parmesan. Simmer until the pasta is very soft, stirring often, and add a splash of water if it gets dry. Elbows or shells take 12 to 15 minutes.', min:10},
+      {t:'<b>Finish with ghee.</b> Stir in the ghee, and the Parmesan if you’re using it. Mash any lumps. You want it like thick oatmeal.'},
+      {t:'<b>Cool and serve.</b> Let it cool until just warm. Cut up bigger pasta like elbows or shells small.'}
+    ],
+    tips: [
+      {h:'Tastes sour', p:'Stir in a little more ghee to mellow the tomatoes.'},
+      {h:'Leftovers', p:'Refrigerate within 2 hours and eat within 3 days.'}
+    ]
   }
 );
