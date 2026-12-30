@@ -1112,5 +1112,60 @@ window.R.push(
       {h:'Tastes sour', p:'Stir in a little more ghee to mellow the tomatoes.'},
       {h:'Leftovers', p:'Refrigerate within 2 hours and eat within 3 days.'}
     ]
+  },
+  {
+    id: 'kofta-fingers',
+    section: 'dinner',
+    name: 'Kofta fingers',
+    ar: 'أصابع كفتة',
+    lede: 'Ground beef fingers with seven spice and dill, kept soft with bread and yogurt. Brown them in a pan and finish them with steam, or bake them hands-off. They should be lightly browned outside, soft and juicy inside.',
+    makes: 'Makes 12',
+    time: 'About 30 min',
+    cooked: 'First cooked Dec 29, 2026',
+    verdict: 'Smash hit',
+    ingredients: [
+      {h:'Kofta'},
+      {q:1, u:'lb', item:'ground beef'},
+      {q:1, u:'slice', item:'bread, crust off'},
+      {q:3, u:'tbsp', item:'plain yogurt, plus more to serve'},
+      {q:1.5, u:'tsp', item:'seven spice'},
+      {q:1, u:'tsp', item:'onion powder'},
+      {q:.5, u:'tsp', item:'garlic powder'},
+      {q:1, u:'tsp', item:'dried dill weed'},
+      {q:.25, u:'tsp', item:'salt', opt:'skip it if your seven spice has salt'},
+      {h:'For the pan'},
+      {q:1, u:'tbsp', item:'ghee', opt:'a little more for a second batch'},
+      {q:3, u:'tbsp', item:'water', opt:'per batch'},
+      {h:'Or for the oven'},
+      {item:'High-heat cooking oil spray'},
+      {text:'A pinch', item:'salt, to finish'},
+      {h:'To serve'},
+      {item:'Rice'},
+      {text:'A pinch', item:'Aleppo pepper', opt:'optional'}
+    ],
+    steps: [
+      {h:'Mix and shape'},
+      {t:'<b>Bread and yogurt paste.</b> Mash 1 slice of bread, crust off, with 3 tbsp yogurt until smooth.'},
+      {t:'<b>Season the paste.</b> Stir in 1½ tsp seven spice, 1 tsp onion powder, ½ tsp garlic powder, 1 tsp dill weed and ¼ tsp salt. Skip the salt if your seven spice has it.'},
+      {t:'<b>Add the beef.</b> Mix in 1 lb ground beef by hand just until even, about 1 minute.'},
+      {t:'<b>Shape 12 fingers.</b> With wet hands, make them 3 inches long and 1 inch thick. Pat the outsides dry.'},
+      {h:'Pan, the standard way'},
+      {t:'<b>Preheat the pan.</b> Heat a wide pan on medium for 2 minutes, then add 1 tbsp ghee.', min:2},
+      {t:'<b>Brown.</b> Add the kofta with space between them, in two batches if they don’t fit. Cook 2 to 3 minutes per side. If they stick, wait another minute, then ease them up with a wood or silicone spatula.', min:3},
+      {t:'<b>Steam.</b> Turn the heat to low, add 3 tbsp water and cover. Steam 3 to 4 minutes, until they’re 160°F in the middle.', min:4},
+      {t:'<b>Second batch.</b> Wipe out any burnt bits first, then repeat with a little more ghee and another 3 tbsp water.'},
+      {h:'Or the oven, hands-off'},
+      {t:'<b>Heat the oven.</b> If you used the pan, skip to the last step. Set the oven or toaster oven to 425°F, or 400°F on convection. Line a tray with foil and spray it well.'},
+      {t:'<b>Space and spray.</b> Lay the 12 kofta out with space between them and spray the tops and sides.'},
+      {t:'<b>Bake.</b> Cook on the middle rack for 10 to 15 minutes, no flipping, until they’re 160°F in the middle.', min:10},
+      {t:'<b>Season to finish.</b> Sprinkle with a pinch of salt and a pinch of Aleppo pepper, since baked ones taste milder.'},
+      {h:'To serve'},
+      {t:'<b>Rest and serve.</b> Rest 3 minutes, then serve with rice on the side and a spoon of yogurt.', min:3}
+    ],
+    tips: [
+      {h:'Pan or oven', p:'The pan gives more crust and more flavor. The oven is hands-off and nothing sticks, but the kofta come out milder.'},
+      {h:'Why the water', p:'The steam loosens anything stuck to the pan and cooks the middle through without burning the outside.'},
+      {h:'For toddlers', p:'Cut them small, let them cool, and skip the finishing salt and Aleppo pepper.'}
+    ]
   }
 );
