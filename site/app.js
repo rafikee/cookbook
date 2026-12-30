@@ -1,5 +1,5 @@
 /* Cookbook app. No framework, no build step.
-   Routes: /  /s/<section>  /r/<recipe-id>  /saved  /backlog
+   Routes: /  /s/<section>  /toddler  /r/<recipe-id>  /saved  /backlog
    Recipe data comes from /recipes/*.js, which push objects onto window.R
    (see CLAUDE.md for the schema). Everything personal (ticks, servings,
    saved, timers, cook log) lives in localStorage on the device. */
@@ -24,6 +24,7 @@ const SECTIONS = [
 const RECIPES = (window.R || []).filter(r => r && r.id);
 const BY_ID = new Map(RECIPES.map(r => [r.id, r]));
 const BACKLOG = window.BACKLOG || [];
+const TODDLER = RECIPES.filter(r => r.toddler);
 const secOf = id => SECTIONS.find(s => s.id === id) || {id, name: id};
 
 /* ---------- helpers ---------- */
@@ -43,7 +44,7 @@ const store = {
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
-const hay = r => norm([r.name, r.ar, r.lede, secOf(r.section).name, (r.ingredients || []).map(g => g.item).join(' ')].join(' '));
+const hay = r => norm([r.name, r.ar, r.lede, secOf(r.section).name, r.toddler ? 'toddler friendly' : '', (r.ingredients || []).map(g => g.item).join(' ')].join(' '));
 const isAr = s => /[\u0600-\u06FF]/.test(s);
 const fmtMin = m => m < 1 ? Math.round(m * 60) + ' sec' : m >= 60 ? (m / 60 | 0) + ' hr' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min';
 const fmtDate = d => new Date(d).toLocaleDateString(undefined, {month:'short', day:'numeric', year: new Date(d).getFullYear() === new Date().getFullYear() ? undefined : 'numeric'});
@@ -82,6 +83,7 @@ function parse(path){
   let m;
   if (p === '/') return {view:'home'};
   if (p === '/saved') return {view:'saved'};
+  if (p === '/toddler') return {view:'toddler'};
   if (p === '/backlog') return {view:'backlog'};
   if ((m = p.match(/^\/s\/([\w-]+)$/)) && SECTIONS.some(s => s.id === m[1])) return {view:'home', sec:m[1]};
   if ((m = p.match(/^\/r\/([\w-]+)$/)) && BY_ID.has(m[1])) return {view:'recipe', r:BY_ID.get(m[1])};
@@ -164,6 +166,7 @@ function render(isPush){
   if (v.view === 'recipe') renderRecipe(v.r);
   else if (v.view === 'saved') renderSaved();
   else if (v.view === 'backlog') renderBacklog();
+  else if (v.view === 'toddler') renderToddler();
   else if (v.sec) renderSection(v.sec);
   else renderHome();
   const y = isPush ? 0 : (scrollMem.get(location.pathname) || 0);
@@ -180,6 +183,7 @@ const count = id => RECIPES.filter(r => r.section === id).length;
 const meta = r => [
   cookLog(r.id).length ? '<span class="badge">Cooked</span>' : '',
   esc(sub(r)),
+  r.toddler ? 'Toddler' : '',
   r.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(r.ar)}</span>` : '',
 ].filter(Boolean).join('<span class="dot"></span>');
 const row = r => `<a class="row" href="/r/${r.id}">
@@ -212,6 +216,7 @@ function renderHome(){
     <div class="wrap">
       <div class="big"><h1>Cookbook</h1><p class="sub">${RECIPES.length} recipes</p></div>
       <button class="search-btn" id="find" aria-label="Search recipes">${I.search}<span>Recipes, ingredients, <span class="ar" lang="ar">عربي</span></span></button>
+      ${TODDLER.length ? `<div class="list quick"><a class="row" href="/toddler"><span class="tx"><b>Toddler friendly</b></span><small>${TODDLER.length}</small>${I.chev}</a></div>` : ''}
       ${lately.length ? `<section class="sec"><div class="sec-h plain"><h2>Cooked lately</h2></div><div class="rail">${lately.map(tile).join('')}</div></section>` : ''}
       <section class="sec"><div class="sec-h plain"><h2>Sections</h2></div>
         <div class="grid">${SECTIONS.filter(s => count(s.id)).map(s =>
@@ -230,6 +235,20 @@ function renderSection(sec){
     <div class="wrap">
       <div class="big"><h1>${esc(s.name)}</h1><p class="sub">${rs.length} recipes${s.note ? '. ' + esc(s.note) : ''}</p></div>
       <div class="list top">${rs.map(row).join('')}</div>
+    </div></div>`;
+  wireBack();
+}
+
+/* Every recipe with a `toddler` note, in section order, with the note under its name. */
+function renderToddler(){
+  scrollThreshold = 50;
+  app.innerHTML = `<div class="view">
+    ${backbar('Toddler friendly', '/')}
+    <div class="wrap">
+      <div class="big"><h1>Toddler friendly</h1><p class="sub">${TODDLER.length} recipes, with what to change for a toddler</p></div>
+      ${SECTIONS.map(s => [s, TODDLER.filter(r => r.section === s.id)]).filter(([, rs]) => rs.length).map(([s, rs]) =>
+        `<section class="sec"><div class="sec-h"><h2>${esc(s.name)}</h2></div><div class="list">${rs.map(r =>
+          `<a class="row" href="/r/${r.id}"><span class="tx"><b class="vt">${esc(r.name)}</b><small>${esc(r.toddler)}</small></span>${saved.has(r.id) ? I.heartFill : ''}${I.chev}</a>`).join('')}</div></section>`).join('')}
     </div></div>`;
   wireBack();
 }
@@ -351,7 +370,8 @@ function renderRecipe(r){
     <div class="wrap wide"><div class="head">
       <a class="crumb" href="/s/${r.section}">${esc(secOf(r.section).name)}</a>
       <div class="title"><h1 class="vt" style="view-transition-name:title">${esc(r.name)}</h1>${r.ar ? `<span class="ar" dir="rtl" lang="ar">${esc(r.ar)}</span>` : ''}</div>
-      ${r.lede ? `<p class="lede">${esc(r.lede)}</p>` : ''}</div>
+      ${r.lede ? `<p class="lede">${esc(r.lede)}</p>` : ''}
+      ${r.toddler ? `<p class="kid"><a href="/toddler">Toddler friendly</a> ${esc(r.toddler)}</p>` : ''}</div>
       ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
       ${pills.length ? `<div class="verdict">${pills.map(p => `<span class="pill">${I.check.replace('<svg', '<svg width="16" height="16" style="fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"')}${esc(p)}</span>`).join('')}</div>` : ''}
       ${(r.links || []).length ? `<div class="links">${r.links.map((l, i) => `<a class="btn ${i ? 'ghost' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${i ? '' : I.play}${esc(l.t)}</a>`).join('')}</div>` : ''}

@@ -51,6 +51,7 @@ window.R.push(
   {
     id: 'pancakes',
     section: 'breakfast',
+    toddler: 'Use half the salt and cut them small. Squash any blueberries.',
     name: 'Pancakes, three ways',
     lede: 'Thin Swedish blender pancakes, classic old-fashioned ones, and a make-ahead dry mix where you just add water.',
     serves: 2,
@@ -120,6 +121,7 @@ window.R.push(
   {
     id: 'smoothies',
     section: 'breakfast',
+    toddler: 'Make the banana date one. Leave out the honey under 12 months.',
     name: 'Smoothies',
     lede: 'A banana date smoothie with Greek yogurt and cinnamon, and a post-workout frozen berry protein one.',
     serves: 1,
@@ -178,6 +180,7 @@ window.R.push(
   {
     id: 'farina',
     section: 'breakfast',
+    toddler: 'Top with mashed banana, and leave out the nuts and sugar.',
     name: 'Farina cereal',
     lede: 'Cream of wheat on the stove, topped like oatmeal.',
     serves: 2,
@@ -261,6 +264,7 @@ window.R.push(
   {
     id: 'menemen',
     section: 'breakfast',
+    toddler: 'Leave out the jalapeño, chili, cayenne and pepper flakes, go light on the salt, and cook the eggs through.',
     name: 'Menemen',
     lede: 'Turkish eggs: onion and peppers softened in olive oil, cooked down with tomato and spices, with eggs folded in gently and cheese melted on top.',
     serves: 2,
@@ -287,6 +291,7 @@ window.R.push(
   {
     id: 'dutch-baby',
     section: 'breakfast',
+    toddler: 'Skip the powdered sugar, squash the blueberries and cut it small.',
     name: 'Blueberry lemon Dutch baby',
     lede: 'A puffy oven pancake with lemon zest, baked straight over buttery blueberries in a hot pan.',
     serves: 3,
@@ -315,6 +320,7 @@ window.R.push(
   {
     id: 'oatmeal',
     section: 'breakfast',
+    toddler: 'Top with mashed banana or squashed berries. Leave out the salt, nuts, dried fruit and chocolate chips, and no honey under 12 months.',
     name: 'Oatmeal',
     lede: 'Rolled oats in three minutes, steel cut on the stove, or steel cut soaked overnight, with chia, flax, brown sugar and cinnamon and whatever toppings are around.',
     serves: 1,

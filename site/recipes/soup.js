@@ -50,6 +50,7 @@ window.R.push(
   {
     id: 'chicken-noodle-soup',
     section: 'soup',
+    toddler: 'Leave out the cayenne and Dan-O’s, and take out their portion before salting. Cook the vegetables very soft and cut everything small.',
     name: 'Chicken noodle soup, from scratch',
     lede: 'The original family soup: homemade broth, onion, carrot and celery, ginger and lemongrass, whole spices in a strainer, turmeric and paprika, lots of dill and small egg noodles.',
     serves: 6,
@@ -93,6 +94,7 @@ window.R.push(
   {
     id: 'corn-soup',
     section: 'soup',
+    toddler: 'Leave out the cayenne, use low-sodium bouillon, and blend it completely smooth.',
     name: 'Corn soup',
     lede: 'Canned corn simmered with butter-softened onion, garlic, ginger and warm spices in a light roux, bouillon and milk, then blended as smooth as you like.',
     serves: 4,

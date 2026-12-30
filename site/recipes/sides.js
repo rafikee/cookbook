@@ -46,6 +46,7 @@ window.R.push(
   {
     id: 'mashed-potatoes',
     section: 'sides',
+    toddler: 'Boil the potatoes without salt and take out their portion before seasoning.',
     name: 'Mashed potatoes',
     lede: 'Simple buttery mash: small chunks boiled until tender, dried in the hot pot, mashed with butter and milk.',
     serves: 4,
@@ -66,6 +67,7 @@ window.R.push(
   {
     id: 'roasted-veggies',
     section: 'sides',
+    toddler: 'Make the squash, without the salt, and roast it until it squashes easily. Skip the spicy potatoes.',
     name: 'Roasted potatoes and squash',
     lede: 'Baby potatoes in a spiced olive oil coating, and butternut squash with cinnamon and maple, roasted hot. Carrots, cauliflower and zucchini work the same way.',
     serves: 4,
@@ -89,6 +91,7 @@ window.R.push(
   {
     id: 'steamed-broccoli',
     section: 'sides',
+    toddler: 'Steam it longer than usual, until a fork squashes it, and leave it unsalted.',
     name: 'Pan-steamed broccoli',
     lede: 'Broccoli steamed in a covered pan with a splash of water until bright green.',
     serves: 3,
@@ -186,6 +189,7 @@ window.R.push(
   {
     id: 'sweet-potato-red-lentil-mash',
     section: 'sides',
+    toddler: 'Take out their portion before salting, and stir it before serving because the middle stays hot.',
     name: 'Sweet potato and red lentil mash',
     lede: 'Sweet potato and red lentils simmered in one pot until they fall apart, then mashed with ghee and a little cumin.',
     serves: 2,

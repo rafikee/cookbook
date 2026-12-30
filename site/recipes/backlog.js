@@ -8,6 +8,7 @@ window.BACKLOG = [
   {group:'Dinner', items:[
     {t:'Nadia’s Comfort Kitchen gnocchi'},
     {t:'مجبوس و دقوس'},
+    {t:'Ćevapi with somun', note:'Bosnian-style kebabs in flatbread'},
     {t:'Pot roast', url:'https://youtu.be/jXFIGHkgX94'},
     {t:'Khao soi', url:'https://youtu.be/B9_buAS-KUs'},
     {t:'Hareera'},

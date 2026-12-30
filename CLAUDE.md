@@ -25,7 +25,7 @@ scripts/dev-server.js   local preview with the same fallback
 ```
 
 Routes: `/` (home: search, cooked lately, section grid), `/s/<section>` (that section's list),
-`/r/<recipe-id>`, `/saved`, `/backlog`. Old artifact links
+`/toddler` (every recipe tagged toddler friendly), `/r/<recipe-id>`, `/saved`, `/backlog`. Old artifact links
 (`#recipe-id`) redirect to `/r/recipe-id`.
 
 **Optimised for iPhone first.** Rafik cooks from his phone. Every change must look right at
@@ -77,6 +77,10 @@ snacks, party, baking, desserts, drinks, video. A new section also needs an entr
   time: 'About 40 min',
   cooked: 'First cooked Dec 4, 2026',   // optional
   verdict: 'Turned out great',          // optional
+  toddler: 'Cut them small.',           // optional: tags it toddler friendly (home link, /toddler, search,
+                                        // "Toddler" on its row). The text is the one-line note on what
+                                        // to change. Suits about 14 months: soft, low salt, not spicy,
+                                        // no whole nuts or other choking hazards.
   photo: '/photos/<id>.jpg',             // optional, unused so far: a real photo of the dish. When set,
                                         // the recipe page shows it full width at the top. Put the
                                         // file in site/photos/. Nothing else should be an image.

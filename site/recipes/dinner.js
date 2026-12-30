@@ -2,6 +2,7 @@ window.R.push(
   {
     id: 'syrian-chicken-broth',
     section: 'dinner',
+    toddler: 'The chicken is tender and unsalted, so just shred it small. The broth works for cooking rice or tiny pasta.',
     name: 'Syrian chicken broth',
     ar: 'مرق دجاج',
     lede: 'The base for half the family dishes: thighs poached with cardamom, cinnamon, cloves and turmeric. You get about 2 lb of cooked chicken and 5 to 6 cups of golden, unsalted broth.',
@@ -44,6 +45,7 @@ window.R.push(
   {
     id: 'syrian-tomato-bulgur',
     section: 'dinner',
+    toddler: 'Use half the salt and cook it a little softer. Shred the chicken small and serve with plenty of yogurt.',
     name: 'Syrian tomato bulgur',
     ar: 'برغل بالبندورة',
     lede: 'Coarse bulgur simmered in a jammy San Marzano tomato and onion base with homemade broth, topped with shredded chicken and served with cold yogurt.',
@@ -973,6 +975,7 @@ window.R.push(
   {
     id: 'lentil-curry',
     section: 'dinner',
+    toddler: 'Use red lentils, leave out the cayenne, and salt it at the end, after taking out their portion.',
     name: 'Coconut lentil curry',
     lede: 'Red lentils simmered with butter-browned onion, garlic and ginger, curry powder, turmeric, tomato and coconut milk.',
     serves: 4,
@@ -1002,6 +1005,7 @@ window.R.push(
   {
     id: 'coconut-chickpea-curry',
     section: 'dinner',
+    toddler: 'Use a mild curry powder, leave out the fish sauce, and take out their portion before salting. Mash every chickpea.',
     name: 'Coconut chickpea curry',
     lede: 'A Golden Balance curry of red onion, garlic, ginger, warm spices, crushed tomatoes, chickpeas and coconut milk, finished with lime and cilantro over jasmine rice.',
     serves: 6,
@@ -1082,6 +1086,7 @@ window.R.push(
   {
     id: 'one-pot-tomato-red-lentil-pasta',
     section: 'dinner',
+    toddler: 'Made for toddlers. Leave out the salt if you use Parmesan.',
     name: 'Tomato and red lentil pasta for toddlers',
     lede: 'Red lentils, crushed tomatoes and tiny pasta cooked very soft in one pot, then finished with ghee. It ends up like thick oatmeal.',
     makes: '3 to 4 toddler portions',
@@ -1116,6 +1121,7 @@ window.R.push(
   {
     id: 'kofta-fingers',
     section: 'dinner',
+    toddler: 'Cut them small, let them cool, and skip the finishing salt and Aleppo pepper.',
     name: 'Kofta fingers',
     ar: 'أصابع كفتة',
     lede: 'Ground beef fingers with seven spice and dill, kept soft with bread and yogurt. Brown them in a pan and finish them with steam, or bake them hands-off. They should be lightly browned outside, soft and juicy inside.',
